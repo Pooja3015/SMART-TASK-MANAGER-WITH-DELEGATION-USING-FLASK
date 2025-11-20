@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to My To-Do App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-image: url('/static/bg.png');
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .splash-screen {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: bold;
+            font-style: italic;
+            z-index: 9999;
+            transition: opacity 1s ease-out;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .main-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .welcome-box {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            color: white;
+        }
+
+        .glow-text {
+            font-size: 32px;
+            font-weight: bold;
+            font-style: italic;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #007bff, 0 0 30px #007bff;
+            }
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #007bff, 0 0 40px #007bff;
+            }
+        }
+
+        .btn-custom {
+            background-color: #007bff;
+            border: none;
+            font-weight: bold;
+        }
+
+        .btn-custom:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash" class="splash-screen">
+    Welcome!
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="welcome-box shadow-lg">
+        <div class="glow-text mb-4">👋 Welcome to Your To-Do App</div>
+        <a href="{{ url_for('index') }}" class="btn btn-custom w-100 mt-3">Enter Dashboard</a>
+    </div>
+</div>
+
+<script>
+    // Hide splash screen after 2 seconds
+    window.onload = function () {
+        setTimeout(() => {
+            document.getElementById('splash').classList.add('hidden');
+        }, 2000);
+    };
+</script>
+</body>
+</html>
